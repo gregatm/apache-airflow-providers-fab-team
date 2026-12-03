@@ -779,8 +779,8 @@ class FabAuthManager(BaseAuthManager[User]):
 
     def _get_teams(self) -> set[str]:
         if NEW_SESSION:
-            NEW_SESSION.execute(select(Team.name)).scalars().all()
-        return []
+            set(NEW_SESSION.execute(select(Team.name)).scalars().all())
+        return set()
 
     @staticmethod
     def _get_team_name(
